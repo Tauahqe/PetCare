@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="766" viewBox="0 0 860 766" role="img">
+<title>PetCare - cadastro de tutor com ViaCEP</title>
+<rect width="860" height="766" rx="8" fill="#0d1117"/>
+<path d="M0 8a8 8 0 0 1 8-8h844a8 8 0 0 1 8 8v26H0z" fill="#21262d"/>
+<circle cx="18" cy="17" r="5" fill="#ff5f56"/><circle cx="36" cy="17" r="5" fill="#ffbd2e"/><circle cx="54" cy="17" r="5" fill="#27c93f"/>
+<text x="430" y="22" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#c9d1d9">PetCare - cadastro de tutor com ViaCEP</text>
+<g font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14" fill="#e6edf3" xml:space="preserve">
+<text x="18" y="58" xml:space="preserve">=== PetCare - Clínica Veterinária ===</text>
+<text x="18" y="78" xml:space="preserve">1 - Tutores</text>
+<text x="18" y="98" xml:space="preserve">2 - Animais</text>
+<text x="18" y="118" xml:space="preserve">3 - Consultas</text>
+<text x="18" y="138" xml:space="preserve">0 - Sair</text>
+<text x="18" y="158" xml:space="preserve">Opção: <tspan fill="#7ee787">1</tspan></text>
+<text x="18" y="198" xml:space="preserve">--- Tutores ---</text>
+<text x="18" y="218" xml:space="preserve">1 - Cadastrar</text>
+<text x="18" y="238" xml:space="preserve">2 - Listar</text>
+<text x="18" y="258" xml:space="preserve">3 - Buscar por ID</text>
+<text x="18" y="278" xml:space="preserve">4 - Atualizar</text>
+<text x="18" y="298" xml:space="preserve">5 - Excluir</text>
+<text x="18" y="318" xml:space="preserve">0 - Voltar</text>
+<text x="18" y="338" xml:space="preserve">Opção: <tspan fill="#7ee787">1</tspan></text>
+<text x="18" y="358" xml:space="preserve">Nome: <tspan fill="#7ee787">Maria Exemplo</tspan></text>
+<text x="18" y="378" xml:space="preserve">CPF: <tspan fill="#7ee787">123.456.789-00</tspan></text>
+<text x="18" y="398" xml:space="preserve">  CPF inválido: os dígitos verificadores não conferem.</text>
+<text x="18" y="418" xml:space="preserve">CPF: <tspan fill="#7ee787">529.982.247-25</tspan></text>
+<text x="18" y="438" xml:space="preserve">Telefone com DDD: <tspan fill="#7ee787">(11) 98888-7777</tspan></text>
+<text x="18" y="458" xml:space="preserve">E-mail (opcional): <tspan fill="#7ee787">maria@exemplo.com</tspan></text>
+<text x="18" y="478" xml:space="preserve">CEP (Enter para deixar sem endereço): <tspan fill="#7ee787">01001-000</tspan></text>
+<text x="18" y="498" xml:space="preserve">Endereço: Praça da Sé, Sé, São Paulo/SP</text>
+<text x="18" y="518" xml:space="preserve">Tutor cadastrado com o ID 1.</text>
+<text x="18" y="558" xml:space="preserve">--- Tutores ---</text>
+<text x="18" y="578" xml:space="preserve">1 - Cadastrar</text>
+<text x="18" y="598" xml:space="preserve">2 - Listar</text>
+<text x="18" y="618" xml:space="preserve">3 - Buscar por ID</text>
+<text x="18" y="638" xml:space="preserve">4 - Atualizar</text>
+<text x="18" y="658" xml:space="preserve">5 - Excluir</text>
+<text x="18" y="678" xml:space="preserve">0 - Voltar</text>
+<text x="18" y="698" xml:space="preserve">Opção: <tspan fill="#7ee787">2</tspan></text>
+<text x="18" y="718" xml:space="preserve">ID: 1 | Nome: Maria Exemplo | CPF: 52998224725 | Telefone: 11988887777 | E-mail: maria@exemplo.c</text>
+<text x="18" y="738" xml:space="preserve">om | Endereço: Praça da Sé, Sé, São Paulo/SP | CEP: 01001000</text>
+</g>
+</svg>

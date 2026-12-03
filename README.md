@@ -23,6 +23,24 @@ Projeto acadêmico da disciplina de Programação Orientada a Objetos.
   - valor da consulta não negativo
 - **Tratamento de erros:** uma entrada errada não encerra o programa; ele mostra a mensagem e pede o dado de novo
 
+## Telas do sistema
+
+Telas geradas a partir de uma execução do programa, com dados fictícios. Em verde, o que o usuário digitou.
+
+### Cadastro de tutor
+
+O CPF inválido é recusado, e o endereço é preenchido pela ViaCEP a partir do CEP.
+
+![Terminal com o cadastro de um tutor: o CPF inválido é recusado e o endereço vem da ViaCEP](docs/tela-tutor.svg)
+
+### Cadastro de animal
+
+![Terminal com o cadastro de um animal: a data inexistente é recusada](docs/tela-animal.svg)
+
+### Registro de consulta
+
+![Terminal com o registro e a listagem de uma consulta](docs/tela-consulta.svg)
+
 ## Tecnologias
 
 - Java 17
@@ -113,6 +131,101 @@ Siga esta ordem no primeiro uso: cadastre um tutor, depois um animal (com o ID d
 
 Para testar, use o CPF fictício `529.982.247-25` e o CEP `01001-000`.
 
+## Como o sistema funciona
+
+Cada pacote tem uma responsabilidade. Os menus conversam com o usuário, os DAOs acessam o banco e o serviço acessa a API.
+
+```mermaid
+flowchart TD
+    usuario([Usuário no terminal]) --> view["view<br/>menus"]
+    view --> leitor["util.Leitor<br/>lê o teclado"]
+    view --> dao["dao<br/>TutorDAO, AnimalDAO, ConsultaDAO"]
+    view --> service["service<br/>ViaCepService"]
+    leitor --> validador["util.Validador<br/>confere os dados"]
+    dao --> validador
+    service --> validador
+    dao --> config["config<br/>ConexaoFactory"]
+    env[/".env"/] --> config
+    config --> banco[("MySQL<br/>petcare")]
+    service --> api{{"API ViaCEP"}}
+```
+
+### Diagrama de classes
+
+Mostra as classes principais, sem getters, setters e construtores.
+
+```mermaid
+classDiagram
+    class Tutor {
+        -int id
+        -String nome
+        -String cpf
+        -String telefone
+        -String email
+        -String cep
+        -String logradouro
+        -String bairro
+        -String cidade
+        -String uf
+    }
+    class Animal {
+        -int id
+        -String nome
+        -Especie especie
+        -String raca
+        -LocalDate dataNascimento
+        -Double peso
+        -Tutor tutor
+    }
+    class Consulta {
+        -int id
+        -Animal animal
+        -LocalDateTime dataHora
+        -String motivo
+        -String diagnostico
+        -BigDecimal valor
+    }
+    class Especie {
+        <<enumeration>>
+        CACHORRO
+        GATO
+        AVE
+        ROEDOR
+        REPTIL
+        OUTRO
+    }
+    class CrudDAO~T~ {
+        <<interface>>
+        +inserir(T objeto) void
+        +listar() List~T~
+        +buscarPorId(int id) T
+        +atualizar(T objeto) boolean
+        +excluir(int id) boolean
+    }
+    class TutorDAO
+    class AnimalDAO {
+        +listarPorTutor(int tutorId) List~Animal~
+    }
+    class ConsultaDAO {
+        +registrar(Consulta consulta) void
+        +listar() List~Consulta~
+        +listarPorAnimal(int animalId) List~Consulta~
+    }
+    class ViaCepService {
+        +preencherEndereco(Tutor tutor, String cep) boolean
+    }
+
+    Animal "*" --> "1" Tutor : pertence a
+    Consulta "*" --> "1" Animal : atende
+    Animal --> Especie
+    CrudDAO <|.. TutorDAO
+    CrudDAO <|.. AnimalDAO
+    TutorDAO ..> Tutor
+    AnimalDAO ..> Animal
+    ConsultaDAO ..> Consulta
+    ViaCepService ..> Tutor
+```
+
 ## Estrutura de pastas
 
 ```
@@ -121,6 +234,7 @@ PetCare
 ├── .env.example
 ├── .gitignore
 ├── README.md
+├── docs                             imagens do README
 ├── sql
 │   └── schema.sql
 └── src/main/java/br/edu/poo/m0043
