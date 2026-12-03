@@ -2,9 +2,12 @@ package br.edu.poo.m0043.util;
 
 import br.edu.poo.m0043.exception.ValidacaoException;
 import br.edu.poo.m0043.model.Animal;
+import br.edu.poo.m0043.model.Consulta;
 import br.edu.poo.m0043.model.Tutor;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 // Reúne as validações do sistema. Cada método lança ValidacaoException se o dado for inválido.
 public class Validador {
@@ -37,6 +40,17 @@ public class Validador {
         if (animal.getTutor() == null) {
             throw new ValidacaoException("O animal precisa ter um tutor.");
         }
+    }
+
+    // Valida todos os campos da consulta antes de salvar no banco.
+    public static void validarConsulta(Consulta consulta) {
+        if (consulta.getAnimal() == null) {
+            throw new ValidacaoException("A consulta precisa ter um animal.");
+        }
+        validarDataHora(consulta.getDataHora());
+        validarTextoObrigatorio(consulta.getMotivo(), 255, "Motivo");
+        validarTamanho(consulta.getDiagnostico(), 500, "Diagnóstico");
+        validarValor(consulta.getValor());
     }
 
     public static void validarNome(String nome) {
@@ -148,6 +162,33 @@ public class Validador {
         // Limites da coluna DECIMAL(6,2). O "!" também barra valores que não são números (NaN).
         if (!(peso >= 0.01 && peso <= 9999.99)) {
             throw new ValidacaoException("O peso deve estar entre 0,01 e 9999,99 kg.");
+        }
+    }
+
+    // A data pode ser futura, para permitir consultas agendadas.
+    public static void validarDataHora(LocalDateTime dataHora) {
+        if (dataHora == null) {
+            throw new ValidacaoException("O campo Data e hora é obrigatório.");
+        }
+        if (dataHora.getYear() < 1900) {
+            throw new ValidacaoException("O ano da consulta deve ser a partir de 1900.");
+        }
+    }
+
+    // Valor é opcional: só valida se foi preenchido. Zero é permitido (consulta gratuita).
+    public static void validarValor(BigDecimal valor) {
+        if (valor == null) {
+            return;
+        }
+        if (valor.signum() < 0) {
+            throw new ValidacaoException("O valor da consulta não pode ser negativo.");
+        }
+        if (valor.scale() > 2) {
+            throw new ValidacaoException("O valor deve ter no máximo 2 casas decimais.");
+        }
+        // Limite da coluna DECIMAL(10,2).
+        if (valor.compareTo(new BigDecimal("99999999.99")) > 0) {
+            throw new ValidacaoException("O valor da consulta é alto demais.");
         }
     }
 
