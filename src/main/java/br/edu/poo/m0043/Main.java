@@ -1,21 +1,43 @@
 package br.edu.poo.m0043;
 
-import br.edu.poo.m0043.config.ConexaoFactory;
-
-import java.sql.Connection;
-import java.sql.SQLException;
+import br.edu.poo.m0043.dao.TutorDAO;
+import br.edu.poo.m0043.exception.DadosException;
+import br.edu.poo.m0043.exception.ValidacaoException;
+import br.edu.poo.m0043.model.Tutor;
 
 public class Main {
 
-    // Fase 1: apenas testa a conexão com o banco.
+    // Fase 2: demonstração do CRUD de Tutor. Será trocada pelo menu na Fase 5.
     public static void main(String[] args) {
-        try (Connection conexao = ConexaoFactory.getConexao()) {
-            System.out.println("Conexão com o MySQL realizada com sucesso!");
-            System.out.println("Banco em uso: " + conexao.getCatalog());
-        } catch (SQLException e) {
-            System.out.println("Não foi possível conectar ao banco de dados.");
-            System.out.println("Verifique se o MySQL está ligado, se o sql/schema.sql foi executado e se o .env está correto.");
-            System.out.println("Detalhe: " + e.getMessage());
+        TutorDAO tutorDAO = new TutorDAO();
+
+        try {
+            // Criar (dados fictícios)
+            Tutor tutor = new Tutor("Maria Exemplo", "529.982.247-25", "(11) 98888-7777");
+            tutor.setEmail("maria@exemplo.com");
+            tutorDAO.inserir(tutor);
+            System.out.println("Cadastrado: " + tutor);
+
+            // Listar
+            System.out.println("Lista de tutores:");
+            for (Tutor t : tutorDAO.listar()) {
+                System.out.println("  " + t);
+            }
+
+            // Atualizar e buscar por ID
+            tutor.setNome("Maria Exemplo da Silva");
+            tutorDAO.atualizar(tutor);
+            System.out.println("Atualizado: " + tutorDAO.buscarPorId(tutor.getId()));
+
+            // Excluir
+            System.out.println("Excluído: " + tutorDAO.excluir(tutor.getId()));
+
+            // Validação: este CPF tem os dígitos verificadores errados
+            tutorDAO.inserir(new Tutor("João Exemplo", "12345678900", "1133334444"));
+        } catch (ValidacaoException e) {
+            System.out.println("Dado inválido: " + e.getMessage());
+        } catch (DadosException e) {
+            System.out.println("Erro no banco: " + e.getMessage());
         }
     }
 }
