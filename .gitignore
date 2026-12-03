@@ -1,0 +1,11 @@
+# Configuração local
+.env
+
+# Maven
+target/
+
+# IDEs e ferramentas
+.idea/
+*.iml
+.vscode/
+.claude/
