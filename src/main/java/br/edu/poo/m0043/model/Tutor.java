@@ -39,7 +39,7 @@ public class Tutor {
     }
 
     public void setNome(String nome) {
-        this.nome = limpar(nome);
+        this.nome = Validador.limpar(nome);
     }
 
     public String getCpf() {
@@ -48,7 +48,7 @@ public class Tutor {
 
     // CPF, telefone e CEP são guardados sem pontos e traços.
     public void setCpf(String cpf) {
-        this.cpf = limpar(Validador.removerMascara(cpf));
+        this.cpf = Validador.limpar(Validador.removerMascara(cpf));
     }
 
     public String getTelefone() {
@@ -56,7 +56,7 @@ public class Tutor {
     }
 
     public void setTelefone(String telefone) {
-        this.telefone = limpar(Validador.removerMascara(telefone));
+        this.telefone = Validador.limpar(Validador.removerMascara(telefone));
     }
 
     public String getEmail() {
@@ -64,7 +64,7 @@ public class Tutor {
     }
 
     public void setEmail(String email) {
-        this.email = limpar(email);
+        this.email = Validador.limpar(email);
     }
 
     public String getCep() {
@@ -72,7 +72,7 @@ public class Tutor {
     }
 
     public void setCep(String cep) {
-        this.cep = limpar(Validador.removerMascara(cep));
+        this.cep = Validador.limpar(Validador.removerMascara(cep));
     }
 
     public String getLogradouro() {
@@ -80,7 +80,7 @@ public class Tutor {
     }
 
     public void setLogradouro(String logradouro) {
-        this.logradouro = limpar(logradouro);
+        this.logradouro = Validador.limpar(logradouro);
     }
 
     public String getBairro() {
@@ -88,7 +88,7 @@ public class Tutor {
     }
 
     public void setBairro(String bairro) {
-        this.bairro = limpar(bairro);
+        this.bairro = Validador.limpar(bairro);
     }
 
     public String getCidade() {
@@ -96,7 +96,7 @@ public class Tutor {
     }
 
     public void setCidade(String cidade) {
-        this.cidade = limpar(cidade);
+        this.cidade = Validador.limpar(cidade);
     }
 
     public String getUf() {
@@ -104,13 +104,8 @@ public class Tutor {
     }
 
     public void setUf(String uf) {
-        String valor = limpar(uf);
+        String valor = Validador.limpar(uf);
         this.uf = valor == null ? null : valor.toUpperCase();
-    }
-
-    // Tira espaços das pontas e troca texto vazio por null (campo não informado).
-    private String limpar(String valor) {
-        return Validador.estaVazio(valor) ? null : valor.trim();
     }
 
     // Mostra "-" no lugar dos campos não informados.

@@ -1,7 +1,10 @@
 package br.edu.poo.m0043.util;
 
 import br.edu.poo.m0043.exception.ValidacaoException;
+import br.edu.poo.m0043.model.Animal;
 import br.edu.poo.m0043.model.Tutor;
+
+import java.time.LocalDate;
 
 // Reúne as validações do sistema. Cada método lança ValidacaoException se o dado for inválido.
 public class Validador {
@@ -21,6 +24,21 @@ public class Validador {
         validarTamanho(tutor.getBairro(), 100, "Bairro");
         validarTamanho(tutor.getCidade(), 100, "Cidade");
         validarUf(tutor.getUf());
+    }
+
+    // Valida todos os campos do animal antes de salvar no banco.
+    public static void validarAnimal(Animal animal) {
+        validarObrigatorio(animal.getNome(), "Nome");
+        validarTamanho(animal.getNome(), 100, "Nome");
+        if (animal.getEspecie() == null) {
+            throw new ValidacaoException("O campo Espécie é obrigatório.");
+        }
+        validarTamanho(animal.getRaca(), 100, "Raça");
+        validarDataNascimento(animal.getDataNascimento());
+        validarPeso(animal.getPeso());
+        if (animal.getTutor() == null) {
+            throw new ValidacaoException("O animal precisa ter um tutor.");
+        }
     }
 
     public static void validarObrigatorio(String valor, String campo) {
@@ -98,9 +116,35 @@ public class Validador {
         }
     }
 
+    // Data de nascimento é opcional: só valida se foi preenchida.
+    public static void validarDataNascimento(LocalDate data) {
+        if (data != null && data.isAfter(LocalDate.now())) {
+            throw new ValidacaoException("A data de nascimento não pode ser futura.");
+        }
+    }
+
+    // Peso é opcional: só valida se foi preenchido.
+    public static void validarPeso(Double peso) {
+        if (peso == null) {
+            return;
+        }
+        if (peso <= 0) {
+            throw new ValidacaoException("O peso deve ser maior que zero.");
+        }
+        // Limites da coluna DECIMAL(6,2). O "!" também barra valores que não são números (NaN).
+        if (!(peso >= 0.01 && peso <= 9999.99)) {
+            throw new ValidacaoException("O peso deve estar entre 0,01 e 9999,99 kg.");
+        }
+    }
+
     // Remove pontos, traços, parênteses e espaços. Letras continuam, para serem barradas na validação.
     public static String removerMascara(String valor) {
         return valor == null ? null : valor.replaceAll("[.\\-()\\s]", "");
+    }
+
+    // Tira espaços das pontas e troca texto vazio por null (campo não informado).
+    public static String limpar(String valor) {
+        return estaVazio(valor) ? null : valor.trim();
     }
 
     public static boolean estaVazio(String valor) {

@@ -1,39 +1,59 @@
 package br.edu.poo.m0043;
 
+import br.edu.poo.m0043.dao.AnimalDAO;
 import br.edu.poo.m0043.dao.TutorDAO;
 import br.edu.poo.m0043.exception.DadosException;
 import br.edu.poo.m0043.exception.ValidacaoException;
+import br.edu.poo.m0043.model.Animal;
+import br.edu.poo.m0043.model.Especie;
 import br.edu.poo.m0043.model.Tutor;
+
+import java.time.LocalDate;
 
 public class Main {
 
-    // Fase 2: demonstração do CRUD de Tutor. Será trocada pelo menu na Fase 5.
+    // Fase 3: demonstração do CRUD de Animal. Será trocada pelo menu na Fase 5.
     public static void main(String[] args) {
         TutorDAO tutorDAO = new TutorDAO();
+        AnimalDAO animalDAO = new AnimalDAO();
 
         try {
-            // Criar (dados fictícios)
+            // Todo animal precisa de um tutor já cadastrado (dados fictícios)
             Tutor tutor = new Tutor("Maria Exemplo", "529.982.247-25", "(11) 98888-7777");
-            tutor.setEmail("maria@exemplo.com");
             tutorDAO.inserir(tutor);
-            System.out.println("Cadastrado: " + tutor);
 
-            // Listar
-            System.out.println("Lista de tutores:");
-            for (Tutor t : tutorDAO.listar()) {
-                System.out.println("  " + t);
+            // Criar
+            Animal animal = new Animal("Rex", Especie.CACHORRO, tutor);
+            animal.setRaca("Vira-lata");
+            animal.setDataNascimento(LocalDate.of(2020, 5, 10));
+            animal.setPeso(12.5);
+            animalDAO.inserir(animal);
+            System.out.println("Cadastrado: " + animal);
+
+            // Listar por tutor
+            System.out.println("Animais de " + tutor.getNome() + ":");
+            for (Animal a : animalDAO.listarPorTutor(tutor.getId())) {
+                System.out.println("  " + a);
             }
 
             // Atualizar e buscar por ID
-            tutor.setNome("Maria Exemplo da Silva");
-            tutorDAO.atualizar(tutor);
-            System.out.println("Atualizado: " + tutorDAO.buscarPorId(tutor.getId()));
+            animal.setPeso(13.2);
+            animalDAO.atualizar(animal);
+            System.out.println("Atualizado: " + animalDAO.buscarPorId(animal.getId()));
 
-            // Excluir
-            System.out.println("Excluído: " + tutorDAO.excluir(tutor.getId()));
+            // O banco não deixa excluir um tutor que ainda tem animais
+            try {
+                tutorDAO.excluir(tutor.getId());
+            } catch (DadosException e) {
+                System.out.println("Bloqueado: " + e.getMessage());
+            }
 
-            // Validação: este CPF tem os dígitos verificadores errados
-            tutorDAO.inserir(new Tutor("João Exemplo", "12345678900", "1133334444"));
+            // Excluir primeiro o animal e depois o tutor
+            System.out.println("Animal excluído: " + animalDAO.excluir(animal.getId()));
+            System.out.println("Tutor excluído: " + tutorDAO.excluir(tutor.getId()));
+
+            // Verificação: o tutor acabou de ser excluído, então não pode receber animais
+            animalDAO.inserir(new Animal("Mia", Especie.GATO, tutor));
         } catch (ValidacaoException e) {
             System.out.println("Dado inválido: " + e.getMessage());
         } catch (DadosException e) {
