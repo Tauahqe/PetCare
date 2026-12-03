@@ -14,8 +14,7 @@ public class Validador {
 
     // Valida todos os campos do tutor antes de salvar no banco.
     public static void validarTutor(Tutor tutor) {
-        validarObrigatorio(tutor.getNome(), "Nome");
-        validarTamanho(tutor.getNome(), 100, "Nome");
+        validarNome(tutor.getNome());
         validarCpf(tutor.getCpf());
         validarTelefone(tutor.getTelefone());
         validarEmail(tutor.getEmail());
@@ -28,8 +27,7 @@ public class Validador {
 
     // Valida todos os campos do animal antes de salvar no banco.
     public static void validarAnimal(Animal animal) {
-        validarObrigatorio(animal.getNome(), "Nome");
-        validarTamanho(animal.getNome(), 100, "Nome");
+        validarNome(animal.getNome());
         if (animal.getEspecie() == null) {
             throw new ValidacaoException("O campo Espécie é obrigatório.");
         }
@@ -39,6 +37,15 @@ public class Validador {
         if (animal.getTutor() == null) {
             throw new ValidacaoException("O animal precisa ter um tutor.");
         }
+    }
+
+    public static void validarNome(String nome) {
+        validarTextoObrigatorio(nome, 100, "Nome");
+    }
+
+    public static void validarTextoObrigatorio(String valor, int maximo, String campo) {
+        validarObrigatorio(valor, campo);
+        validarTamanho(valor, maximo, campo);
     }
 
     public static void validarObrigatorio(String valor, String campo) {
@@ -118,8 +125,15 @@ public class Validador {
 
     // Data de nascimento é opcional: só valida se foi preenchida.
     public static void validarDataNascimento(LocalDate data) {
-        if (data != null && data.isAfter(LocalDate.now())) {
+        if (data == null) {
+            return;
+        }
+        if (data.isAfter(LocalDate.now())) {
             throw new ValidacaoException("A data de nascimento não pode ser futura.");
+        }
+        // Evita erros de digitação no ano, como 0020 em vez de 2020.
+        if (data.getYear() < 1900) {
+            throw new ValidacaoException("O ano de nascimento deve ser a partir de 1900.");
         }
     }
 
